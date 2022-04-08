@@ -1,4 +1,4 @@
-***
+```
 {
  "SPDXID": "SPDXRef-DOCUMENT",
  "name": "/home/runner/work/fastjson/fastjson",
@@ -124,4 +124,4 @@
   }
  ]
 }
-***
+```
