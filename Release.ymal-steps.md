@@ -1,5 +1,4 @@
 ```
-StuYarrow/publish-release
 
 Checkout the code
 * With the help of checkout action the FastJson repository is cloned. 
