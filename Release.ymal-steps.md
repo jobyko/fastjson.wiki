@@ -1,14 +1,29 @@
-```
+### Release.ymal execution steps explained
+
+#### In nutshell the main steps include, 
+
+* Checkout the code
+* Scan the repo for SBOM
+* Using the scanned details generate the provenance document
+* Compile and package the code into jar
+* Place the provenance document inside 'target' directory where jar file also resides
+* Create file with git diff details and place inside the target directory.
+* Zip the content inside the jar
+* Create release
+* Upload release
+
+
+#### Each step explained in brief, 
 
 Checkout the code
 * With the help of checkout action the FastJson repository is cloned. 
 
 Scan the repo for SBOM
-* Using, anchore/sbom-action scan the files
+* Using, `anchore/sbom-action` scan the files
 * generate report with name, fastjson-Anchore-Scan.spdx.json which will be used in the upcoming job/task
 
 Using the scanned details generate the provenance document
-* Using, philips-labs/slsa-provenance-action prepare provenance document from the output of sbom scan.
+* Using, `philips-labs/slsa-provenance-action` prepare provenance document from the output of sbom scan.
 * This job will return a file named, provenance.json
 * This Action is compatible with SLSA level 1
 
@@ -28,11 +43,11 @@ Zip the content inside the 'target' directory
 *  Zip the 'target' directory.
 
 Create release
-* Using, actions/create-release prepare a release for the current release activity.
+* Using, `actions/create-release` prepare a release for the current release activity.
 *  Prepare the release for the new tag.
 
 Publish release 
-* This activity is done with the help of, StuYarrow/publish-release
+* This activity is done with the help of,` StuYarrow/publish-release`
 * Publish the release link in the github main page of the repo.
 
 ```
